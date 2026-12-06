@@ -1,0 +1,668 @@
+
+/* =========================
+   1. COULEURS PRINCIPALES
+========================= */
+
+:root {
+    --navy: #082b68;
+    --blue: #0757c9;
+    --blue-light: #eaf3ff;
+    --pink: #f044a4;
+    --pink-light: #ffe3f3;
+    --white: #ffffff;
+    --ink: #10264d;
+    --muted: #52627d;
+    --shadow: 0 12px 30px rgba(8,43,104,.12);
+}
+
+/* =========================
+   2. RÉINITIALISATION
+========================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--ink);
+    background: linear-gradient(
+        135deg,
+        #eaf3ff,
+        #ffffff 55%,
+        #ffe8f5
+    );
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* =========================
+   3. EN-TÊTE ET NAVIGATION
+========================= */
+
+.site-header {
+    background: var(--navy);
+    color: white;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    box-shadow: 0 4px 18px #082b6830;
+}
+
+.header-inner {
+    max-width: 1150px;
+    margin: auto;
+    padding: 14px 22px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    font-size: 1.45rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.brand-mark {
+    width: 42px;
+    height: 42px;
+
+    border: 2px solid white;
+    border-radius: 50%;
+
+    display: grid;
+    place-items: center;
+
+    color: white;
+    font-family: Georgia, serif;
+    font-size: 1.65rem;
+    position: relative;
+}
+
+.brand-mark:before {
+    content: "♛";
+    position: absolute;
+    top: -19px;
+    font-size: 1.1rem;
+    color: #ffb5df;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+
+nav a {
+    padding: 8px 13px;
+    border-radius: 22px;
+    font-size: .93rem;
+    font-weight: 700;
+    transition: .25s;
+}
+
+nav a:hover,
+nav a.active {
+    background: linear-gradient(
+        90deg,
+        var(--pink),
+        #ffc2e4
+    );
+
+    color: var(--navy);
+}
+
+/* =========================
+   4. CONTENU PRINCIPAL
+========================= */
+
+main {
+    max-width: 1100px;
+    margin: 38px auto;
+    padding: 0 22px;
+}
+
+.panel {
+    background: rgba(255,255,255,.92);
+    border: 1px solid #dce9ff;
+    border-radius: 22px;
+    box-shadow: var(--shadow);
+
+    padding: clamp(24px,5vw,48px);
+
+    position: relative;
+    overflow: hidden;
+}
+
+.panel:after {
+    content: "";
+    position: absolute;
+
+    width: 260px;
+    height: 260px;
+
+    border-radius: 50%;
+    right: -120px;
+    top: -130px;
+
+    background: radial-gradient(
+        circle,
+        var(--pink-light),
+        transparent 70%
+    );
+
+    pointer-events: none;
+}
+
+/* =========================
+   5. TITRES ET TEXTES
+========================= */
+
+.eyebrow {
+    color: var(--pink);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: .82rem;
+}
+
+h1,
+h2,
+h3 {
+    font-family: Georgia, "Times New Roman", serif;
+    line-height: 1.2;
+    color: var(--navy);
+}
+
+h1 {
+    font-size: clamp(2.2rem,6vw,4rem);
+    margin: 12px 0;
+}
+
+h2 {
+    font-size: clamp(1.8rem,4vw,2.6rem);
+    margin-bottom: 14px;
+}
+
+h3 {
+    font-size: 1.25rem;
+    margin-bottom: 10px;
+}
+
+p {
+    margin: 10px 0;
+    color: var(--muted);
+}
+
+.accent {
+    color: var(--pink);
+}
+
+.sub-heading {
+    margin-top: 28px;
+}
+
+/* =========================
+   6. PAGE ACCUEIL
+========================= */
+
+.hero {
+    display: grid;
+    grid-template-columns: 1.25fr .75fr;
+    gap: 30px;
+    align-items: center;
+    min-height: 440px;
+}
+
+.hero-copy {
+    position: relative;
+    z-index: 1;
+
+    animation: monter 1.2s ease-out both;
+}
+
+.hero-copy .lead {
+    font-size: 1.18rem;
+    max-width: 590px;
+}
+
+.hero-logo {
+    width: min(290px,75%);
+    aspect-ratio: 1;
+    margin: auto;
+
+    border-radius: 50%;
+
+    display: grid;
+    place-items: center;
+
+    background: radial-gradient(
+        circle at 35% 25%,
+        #ffffff 0 12%,
+        #dcecff 38%,
+        #8bbcff 70%,
+        var(--navy) 100%
+    );
+
+    border: 8px solid white;
+    outline: 5px solid var(--pink-light);
+
+    box-shadow: 0 18px 35px #082b6830;
+
+    color: var(--navy);
+    font-family: Georgia, serif;
+    font-size: 9rem;
+    font-weight: bold;
+
+    position: relative;
+
+    animation: monter 1.5s ease-out both;
+    animation-delay: .3s;
+}
+
+.hero-logo:before {
+    content: "♛";
+    position: absolute;
+    top: 25px;
+    font-size: 3.4rem;
+    color: var(--navy);
+}
+
+/* =========================
+   7. BOUTONS
+========================= */
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.btn {
+    display: inline-block;
+
+    padding: 12px 21px;
+    border-radius: 28px;
+
+    background: linear-gradient(
+        90deg,
+        var(--pink),
+        #ff8dc9
+    );
+
+    color: white;
+    font-weight: 800;
+
+    box-shadow: 0 8px 18px #f044a433;
+
+    transition: .2s;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+}
+
+.btn-outline {
+    background: white;
+    color: var(--navy);
+    border: 2px solid var(--blue);
+    box-shadow: none;
+}
+
+/* =========================
+   8. TITRES DE SECTIONS
+========================= */
+
+.section-title {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.section-title:after {
+    content: "";
+    display: block;
+
+    width: 76px;
+    height: 4px;
+
+    border-radius: 5px;
+    background: var(--pink);
+
+    margin: 12px auto 0;
+}
+
+/* =========================
+   9. CARTES ET GRILLES
+========================= */
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 18px;
+}
+
+.card {
+    background: white;
+    border: 1px solid #e0eaff;
+    border-radius: 17px;
+
+    padding: 22px;
+
+    box-shadow: 0 8px 20px #082b6810;
+
+    transition: .25s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow);
+}
+
+.card p {
+    font-size: .96rem;
+}
+
+.icon {
+    font-size: 2rem;
+    margin-bottom: 8px;
+}
+
+/* =========================
+   10. INFORMATIONS PERSONNELLES
+========================= */
+
+.info-list {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.info-item {
+    background: linear-gradient(
+        100deg,
+        #eef5ff,
+        #fff0f8
+    );
+
+    padding: 14px 16px;
+    border-radius: 13px;
+    font-weight: 700;
+}
+
+.info-item span {
+    display: block;
+    color: var(--muted);
+    font-size: .82rem;
+    font-weight: 400;
+}
+
+/* =========================
+   11. COMPÉTENCES
+========================= */
+
+.skill {
+    margin: 17px 0;
+}
+
+.skill-top {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 700;
+    margin-bottom: 7px;
+}
+
+.track {
+    height: 10px;
+    background: #e6edfb;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.fill {
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        var(--blue),
+        var(--pink)
+    );
+
+    border-radius: 20px;
+}
+
+/* =========================
+   12. PROJETS
+========================= */
+
+.project-visual {
+    height: 130px;
+    border-radius: 13px;
+
+    background: linear-gradient(
+        135deg,
+        var(--navy),
+        var(--blue),
+        var(--pink)
+    );
+
+    display: grid;
+    place-items: center;
+
+    color: white;
+    font-size: 3rem;
+
+    margin-bottom: 15px;
+}
+
+/* =========================
+   13. CONTACT
+========================= */
+
+.contact-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.contact-line {
+    padding: 13px 0;
+    border-bottom: 1px solid #e5eaf5;
+    font-weight: 700;
+}
+
+form {
+    display: grid;
+    gap: 12px;
+}
+
+input,
+textarea {
+    width: 100%;
+
+    padding: 13px 14px;
+
+    border: 1px solid #cbdaf3;
+    border-radius: 11px;
+
+    font: inherit;
+
+    background: white;
+    color: var(--ink);
+}
+
+textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+button {
+    border: 0;
+    cursor: pointer;
+    font: inherit;
+}
+
+/* =========================
+   14. PIED DE PAGE
+========================= */
+
+.site-footer {
+    margin-top: 38px;
+
+    background: var(--navy);
+    color: white;
+
+    text-align: center;
+    padding: 18px 12px;
+
+    font-size: .9rem;
+}
+
+.site-footer span {
+    color: #ffadd8;
+}
+
+.note {
+    font-size: .88rem;
+    color: #687894;
+    margin-top: 14px;
+}
+
+/* =========================
+   15. ANIMATIONS KEYFRAMES
+========================= */
+
+@keyframes monter {
+    from {
+        opacity: 0;
+        transform: translateY(60px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================
+   16. RESPONSIVE MOBILE
+========================= */
+
+@media (max-width:760px) {
+
+    .header-inner {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    nav {
+        justify-content: center;
+    }
+
+    nav a {
+        padding: 7px 10px;
+        font-size: .85rem;
+    }
+
+    main {
+        margin: 22px auto;
+    }
+
+    .hero,
+    .contact-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        text-align: center;
+    }
+
+    .hero-copy .lead {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .actions {
+        justify-content: center;
+    }
+
+    .hero-logo {
+        width: 210px;
+        font-size: 7rem;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .info-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* =========================
+   17. RESPONSIVE DES IMAGES PROJETS
+========================= */
+
+.project-card {
+    min-width: 0;
+    overflow: hidden;
+}
+
+.project-image {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+    border-radius: 12px;
+    margin-bottom: 15px;
+}
+
+/* TABLETTES */
+
+@media screen and (min-width: 761px) and (max-width: 900px) {
+    .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* TÉLÉPHONES */
+
+@media screen and (max-width: 760px) {
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .project-card {
+        width: 100%;
+    }
+
+    .project-image {
+        width: 100%;
+        height: auto;
+    }
+
+}
